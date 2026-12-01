@@ -86,7 +86,7 @@ public class Main {
                 ));
         System.out.println(alunosPorFrequencia);
 
-        // Aula 04 - Try/Catch
+        // Aula 05 - Try/Catch
         Map<String, Integer> frequenciaMensalPorAluno2 = new HashMap<>();
 
         frequenciaMensalPorAluno2.put("Marina", 22);
