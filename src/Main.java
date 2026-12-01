@@ -1,4 +1,6 @@
 import java.util.*;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 
 // Módulo 3 - Collections e Streams
 
@@ -42,21 +44,52 @@ public class Main {
 //        boolean jaTreinouLevantamentoTerra = exerciciosUnicos.contains("Levantamento Terra");
 //        System.out.println(jaTreinouLevantamentoTerra);
 
-        // Aula 04 - Try/Catch
-        Map<String, Integer> frequenciaMensalPorAluno = new HashMap<>();
+        // Aula 04 - Streams
 
+//        List<Double> notas = List.of(8.5, 6.0, 9.8, 7.2);
+//        List<Double> notasOrdenadas = notas.stream() // inicia a stream a partir da lista notas
+//                .sorted(Double::compare) // ordena os elementos do fluxo de dados (stream) usando o metódo estático compare, comparando pela ordem natural (do menor para o maior)
+//                .collect(Collectors.toList()); // encerra o processamento do fluxo e reúne todos os elementos dentro de uma nova List
+//        System.out.println(notasOrdenadas);
+
+        Map<String, Integer> frequenciaMensalPorAluno = new HashMap<>();
         frequenciaMensalPorAluno.put("Marina", 22);
         frequenciaMensalPorAluno.put("Rafael", 15);
         frequenciaMensalPorAluno.put("Bianca", 27);
         frequenciaMensalPorAluno.put("Thiago", 9);
+        frequenciaMensalPorAluno.put("João", 10);
 
-//        try {
-//            int diasCarla = frequenciaMensalPorAluno.get("Carla");
-//            System.out.println("Carla foi " + diasCarla + " dias esse mês");
-//        } catch (NullPointerException e) {
-//            System.out.println("Carla ainda não tem frequência registrada esse mês.");
+        List<Map.Entry<String, Integer>> ranking = frequenciaMensalPorAluno.entrySet().stream()
+                .sorted((a, b) -> Integer.compare(b.getValue(), a.getValue()))
+                .toList();
+//        for (Map.Entry<String, Integer> entrada : ranking){
+//            System.out.printf("%s: %d dias%n", entrada.getKey(), entrada.getValue());
 //        }
-        int diasCarla = frequenciaMensalPorAluno.getOrDefault("Carla", 0);
-        System.out.println("Carla foi " + diasCarla + " dias esse mês");
+        List<String> podio = ranking.stream()
+                .limit(3)
+                .map(Map.Entry::getKey)
+                .toList();
+
+        System.out.println("Pódio do mês: " + podio);
+
+        List<String> bateuMeta = frequenciaMensalPorAluno.entrySet().stream()
+                .filter(entrada -> entrada.getValue() >= 20)
+                .map(Map.Entry::getKey)
+                .collect(Collectors.toList());
+        System.out.println("Bateram a meta do mês: " + bateuMeta);
+
+        Map<String, List<String>> alunosPorFrequencia = frequenciaMensalPorAluno.entrySet().stream() // transforma o map numa esteira de pares chave e valor
+                .collect(Collectors.groupingBy( // faz um agrupamento
+                   entrada -> classificarFrequencia(entrada.getValue()), /* classificador, para cada entrada que passa pela esteira,
+                                                                                                 classifique a entrada pelo método classificarFrequencia */
+                        Collectors.mapping(Map.Entry::getKey, Collectors.toList()) // guardar em um lista, apenas as chaves de cada entrada
+                ));
+        System.out.println(alunosPorFrequencia);
+    }
+
+    private static String classificarFrequencia(int dias){
+        if (dias < 10) return "Esporádico";
+        if (dias < 20) return "Regular";
+        return "Consistente";
     }
 }
