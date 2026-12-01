@@ -85,6 +85,23 @@ public class Main {
                         Collectors.mapping(Map.Entry::getKey, Collectors.toList()) // guardar em um lista, apenas as chaves de cada entrada
                 ));
         System.out.println(alunosPorFrequencia);
+
+        // Aula 04 - Try/Catch
+        Map<String, Integer> frequenciaMensalPorAluno2 = new HashMap<>();
+
+        frequenciaMensalPorAluno2.put("Marina", 22);
+        frequenciaMensalPorAluno2.put("Rafael", 15);
+        frequenciaMensalPorAluno2.put("Bianca", 27);
+        frequenciaMensalPorAluno2.put("Thiago", 9);
+
+//        try {
+//            int diasCarla = frequenciaMensalPorAluno.get("Carla");
+//            System.out.println("Carla foi " + diasCarla + " dias esse mês");
+//        } catch (NullPointerException e) {
+//            System.out.println("Carla ainda não tem frequência registrada esse mês.");
+//        }
+        int diasCarla = frequenciaMensalPorAluno2.getOrDefault("Carla", 0);
+        System.out.println("Carla foi " + diasCarla + " dias esse mês");
     }
 
     private static String classificarFrequencia(int dias){
