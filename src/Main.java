@@ -73,9 +73,9 @@ public class Main {
         System.out.println("Pódio do mês: " + podio);
 
         List<String> bateuMeta = frequenciaMensalPorAluno.entrySet().stream()
-                .filter(entrada -> entrada.getValue() >= 20)
-                .map(Map.Entry::getKey)
-                .toList();
+                .filter(entrada -> entrada.getValue() >= 20) // filtra por quem bate a meta
+                .map(Map.Entry::getKey) // extrai a chave desse elemento, que no caso aqui é o nome da pessoa
+                .toList(); // transforma numa lista
         System.out.println("Bateram a meta do mês: " + bateuMeta);
 
         Map<String, List<String>> alunosPorFrequencia = frequenciaMensalPorAluno.entrySet().stream() // transforma o map numa esteira de pares chave e valor
