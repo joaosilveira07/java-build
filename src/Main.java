@@ -75,18 +75,18 @@ public class Main {
         List<String> bateuMeta = frequenciaMensalPorAluno.entrySet().stream()
                 .filter(entrada -> entrada.getValue() >= 20)
                 .map(Map.Entry::getKey)
-                .collect(Collectors.toList());
+                .toList();
         System.out.println("Bateram a meta do mês: " + bateuMeta);
 
         Map<String, List<String>> alunosPorFrequencia = frequenciaMensalPorAluno.entrySet().stream() // transforma o map numa esteira de pares chave e valor
                 .collect(Collectors.groupingBy( // faz um agrupamento
                    entrada -> classificarFrequencia(entrada.getValue()), /* classificador, para cada entrada que passa pela esteira,
-                                                                                                 classifique a entrada pelo método classificarFrequencia */
+                                                                                                 classifique a entrada pelo métodoo classificarFrequencia  */
                         Collectors.mapping(Map.Entry::getKey, Collectors.toList()) // guardar em um lista, apenas as chaves de cada entrada
                 ));
         System.out.println(alunosPorFrequencia);
 
-        // Aula 05 - Try/Catch
+        // Aula 05f - Try/Catch
         Map<String, Integer> frequenciaMensalPorAluno2 = new HashMap<>();
 
         frequenciaMensalPorAluno2.put("Marina", 22);
